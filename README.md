@@ -1,5 +1,7 @@
 # trigger-dev-api
 
+An unofficial interface for the Trigger.dev API. Not affiliated with or endorsed by Trigger.dev.
+
 Unofficial Swift interface to the Trigger.dev API, written by the generator of rule-codes/openapi.
 
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
