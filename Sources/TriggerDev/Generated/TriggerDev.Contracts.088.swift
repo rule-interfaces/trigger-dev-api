@@ -1,0 +1,16 @@
+public import TriggerDev_Types
+
+extension TriggerDev.Path.V1 {
+    public struct Version: Sendable {
+        package let contract: TriggerDevContracts.API
+        package let version: String
+    }
+}
+
+extension TriggerDev.Path.V1 {
+    public func version(_ version: String) -> TriggerDev.Path.V1.Version { .init(contract: contract, version: version) }
+}
+
+extension TriggerDev.Path.V1.Version {
+    public func promote() async throws(TriggerDev.Failure) -> TriggerDevContracts.API.V1.Deployments.Reply.Promote { try await self.contract.v1.deployments.promote(version: self.version) }
+}
