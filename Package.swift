@@ -12,13 +12,13 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "TriggerDev", targets: ["TriggerDev"]),
-        .library(name: "TriggerDev HTTP Client", targets: ["TriggerDev HTTP Client"]),
-        .library(name: "TriggerDev Test Support", targets: ["TriggerDev Test Support"]),
+        .library(name: "Trigger Dev", targets: ["Trigger Dev"]),
+        .library(name: "Trigger Dev HTTP Client", targets: ["Trigger Dev HTTP Client"]),
+        .library(name: "Trigger Dev Test Support", targets: ["Trigger Dev Test Support"]),
     ],
     traits: [
-        .trait(name: "HTTPClient", description: "TriggerDev HTTP Client: Trigger.dev's origin and the key over http-client"),
-        .trait(name: "Generator", description: "TriggerDev Generator: writes the Generated folders from the pinned description"),
+        .trait(name: "HTTPClient", description: "Trigger Dev HTTP Client: Trigger.dev's origin and the key over http-client"),
+        .trait(name: "Generator", description: "Trigger Dev Generator: writes the Generated folders from the pinned description"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
@@ -45,7 +45,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "TriggerDev Types",
+            name: "Trigger Dev Types",
             dependencies: [
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
@@ -64,9 +64,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "TriggerDev",
+            name: "Trigger Dev",
             dependencies: [
-                .target(name: "TriggerDev Types"),
+                .target(name: "Trigger Dev Types"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
@@ -87,9 +87,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "TriggerDev HTTP Client",
+            name: "Trigger Dev HTTP Client",
             dependencies: [
-                .target(name: "TriggerDev"),
+                .target(name: "Trigger Dev"),
                 .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 6750", package: "ietf-rfc-6750", condition: .when(traits: ["HTTPClient"])),
@@ -99,23 +99,23 @@ let package = Package(
             ]
         ),
         .target(
-            name: "TriggerDev Test Support",
+            name: "Trigger Dev Test Support",
             dependencies: [
-                .target(name: "TriggerDev")
+                .target(name: "Trigger Dev")
             ]
         ),
         .executableTarget(
-            name: "TriggerDev Generator",
+            name: "Trigger Dev Generator",
             dependencies: [
                 .product(name: "OpenAPI Interface Command", package: "openapi", condition: .when(traits: ["Generator"]))
             ]
         ),
         .testTarget(
-            name: "TriggerDev Tests",
+            name: "Trigger Dev Tests",
             dependencies: [
-                .target(name: "TriggerDev"),
-                .target(name: "TriggerDev HTTP Client"),
-                .target(name: "TriggerDev Test Support"),
+                .target(name: "Trigger Dev"),
+                .target(name: "Trigger Dev HTTP Client"),
+                .target(name: "Trigger Dev Test Support"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
@@ -128,10 +128,11 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "TriggerDev Test Support Tests",
+            name: "Trigger Dev Test Support Tests",
             dependencies: [
-                .target(name: "TriggerDev"),
-                .target(name: "TriggerDev Test Support"),
+                .target(name: "Trigger Dev"),
+                .target(name: "Trigger Dev Test Support"),
+                .product(name: "Byte", package: "byte"),
             ]
         ),
     ],

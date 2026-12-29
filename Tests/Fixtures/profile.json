@@ -1,5 +1,7 @@
 {
   "namespace": "TriggerDev",
+  "module": "Trigger Dev",
+  "typesModule": "Trigger Dev Types",
   "root": "/api",
   "operations": {
     "GET /api/v1/schedules": "list",
