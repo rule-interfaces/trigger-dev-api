@@ -1,12 +1,12 @@
 # Notice
 
 `openapi.yaml` in this folder is Trigger.dev's description of its REST API, copied from
-https://github.com/triggerdotdev/trigger.dev at commit `33ff850594f22d5bb0303c45cc9a5be500c6e039` (committed 16
-December 2026), where it is `docs/v3-openapi.yaml`. It was copied on 28 December 2026; it was then the newest
-version on the default branch. It is licensed under the Apache License 2.0, the text of which is in `LICENSE`,
-unchanged, with its copyright line (Trigger.dev). The repository holds no NOTICE file of its own.
+https://github.com/triggerdotdev/trigger.dev, where it is `docs/v3-openapi.yaml`. The weekly update (`.github/workflows/update.yml`)
+copies it again, from the address in `source.json`, so the history of the file says when its copy was made. It is
+licensed under the Apache License 2.0, the text of which is in `LICENSE`, unchanged, with its copyright line
+(Trigger.dev); the update stops when that text changes. The repository holds no NOTICE file of its own.
 
-The file was not changed: it is byte-identical to the one at that commit.
+The file was not changed by us.
 
 ## Names
 
