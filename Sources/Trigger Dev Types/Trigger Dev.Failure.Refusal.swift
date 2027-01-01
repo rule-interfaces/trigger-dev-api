@@ -39,13 +39,13 @@ extension `Trigger Dev`.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try `Trigger Dev`.Failure.Explanation.coder.serialize(.init(error: reason, details: code.map { [.init(code: $0)] }), into: &text)
+            text = try `Trigger Dev`.Failure.Explanation.coder.serialize(.init(error: reason, details: code.map { [.init(code: $0)] }))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
