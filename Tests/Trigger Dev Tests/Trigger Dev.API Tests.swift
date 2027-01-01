@@ -105,4 +105,21 @@ extension `Trigger Dev.API Tests` {
         #expect(try TriggerDev.API.router.request(for: call).target.reference == reference)
         #expect(try TriggerDev.API.Laws.reads(call))
     }
+
+    @Test
+    func `a call that gets no answer is unreachable`() async {
+        struct Offline: Swift.Error {}
+        let api = TriggerDev.API(sending: { _ in throw Offline() })
+
+        await #expect(throws: TriggerDev.Failure.unreachable) {
+            _ = try await TriggerDev.Path(api).v1.schedule("sched_1234").get()
+        }
+    }
+
+    @Test
+    func `an answer that cannot be read is unreadable`() async {
+        await #expect(throws: TriggerDev.Failure.unreadable) {
+            _ = try await Self.answering(.ok, "not JSON").v1.schedule("sched_1234").get()
+        }
+    }
 }
