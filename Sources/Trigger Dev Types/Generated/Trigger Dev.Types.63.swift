@@ -1,74 +1,55 @@
+public import Coder
 import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension `Trigger Dev` {
     @Coded(keys: .snake)
-    public struct WebhookDeliveryTarget: Hashable, Sendable, JSON.Coded {
+    public struct WebhookDeliveryListItem: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var type: `Trigger Dev`.WebhookDeliveryTarget.TypeValue
-        public var status: `Trigger Dev`.WebhookDeliveryTarget.Status
-        public var reason: String?
-        public var error: String?
-        @Named("runId")
-        public var runId: String?
-        @Named("sessionId")
-        public var sessionId: String?
-        public var waiters: `Trigger Dev`.WebhookDeliveryTarget.Waiters?
+        public var status: `Trigger Dev`.WebhookDeliveryListItem.Status
+        @Named("externalDeliveryId")
+        public var externalDeliveryId: String
+        @Named("isTest")
+        public var isTest: Bool
+        @Named("createdAt")
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var endpoint: `Trigger Dev`.WebhookDeliveryListItem.Endpoint?
+        @Named("processedAt")
+        public var processedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
         public init(
             id: String,
-            type: `Trigger Dev`.WebhookDeliveryTarget.TypeValue,
-            status: `Trigger Dev`.WebhookDeliveryTarget.Status,
-            reason: String? = nil,
-            error: String? = nil,
-            runId: String? = nil,
-            sessionId: String? = nil,
-            waiters: `Trigger Dev`.WebhookDeliveryTarget.Waiters? = nil
+            status: `Trigger Dev`.WebhookDeliveryListItem.Status,
+            externalDeliveryId: String,
+            isTest: Bool,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            endpoint: `Trigger Dev`.WebhookDeliveryListItem.Endpoint? = nil,
+            processedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
         ) {
             self.id = id
-            self.type = type
             self.status = status
-            self.reason = reason
-            self.error = error
-            self.runId = runId
-            self.sessionId = sessionId
-            self.waiters = waiters
+            self.externalDeliveryId = externalDeliveryId
+            self.isTest = isTest
+            self.createdAt = createdAt
+            self.endpoint = endpoint
+            self.processedAt = processedAt
         }
     }
 }
 
-extension `Trigger Dev`.WebhookDeliveryTarget.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "task": .task
-            case "session": .session
-            case "waiter": .waiter
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .task: "task"
-        case .session: "session"
-        case .waiter: "waiter"
-        case .other(let value): value
-        }
-    }
-}
-
-extension `Trigger Dev`.WebhookDeliveryTarget.Status {
+extension `Trigger Dev`.WebhookDeliveryListItem.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "pending": .pending
+            case "processing": .processing
             case "succeeded": .succeeded
             case "failed": .failed
             case "filtered": .filtered
+            case "unmatched": .unmatched
             default: .other(rawValue)
             }
     }
@@ -78,44 +59,38 @@ extension `Trigger Dev`.WebhookDeliveryTarget.Status {
     public var description: String {
         switch self {
         case .pending: "pending"
+        case .processing: "processing"
         case .succeeded: "succeeded"
         case .failed: "failed"
         case .filtered: "filtered"
+        case .unmatched: "unmatched"
         case .other(let value): value
         }
     }
 }
 
-extension `Trigger Dev`.WebhookDeliveryTarget {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case task
-        case session
-        case waiter
-        case other(String)
+extension `Trigger Dev`.WebhookDeliveryListItem {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Endpoint: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        @Named("declaredId")
+        public var declaredId: String
+
+        public init(id: String, declaredId: String) {
+            self.id = id
+            self.declaredId = declaredId
+        }
     }
 }
 
-extension `Trigger Dev`.WebhookDeliveryTarget {
+extension `Trigger Dev`.WebhookDeliveryListItem {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case pending
+        case processing
         case succeeded
         case failed
         case filtered
+        case unmatched
         case other(String)
-    }
-}
-
-extension `Trigger Dev`.WebhookDeliveryTarget {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Waiters: Hashable, Sendable, JSON.Coded {
-        public var matched: Int64
-        public var resumed: Int64
-        public var failed: Int64
-
-        public init(matched: Int64, resumed: Int64, failed: Int64) {
-            self.matched = matched
-            self.resumed = resumed
-            self.failed = failed
-        }
     }
 }

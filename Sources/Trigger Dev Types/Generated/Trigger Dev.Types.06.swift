@@ -30,7 +30,7 @@ extension `Trigger Dev` {
         public var finishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("delayedUntil")
         public var delayedUntil: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var ttl: String?
+        public var ttl: `Trigger Dev`.TTL?
         @Named("expiredAt")
         public var expiredAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         public var tags: [String]?
@@ -72,7 +72,7 @@ extension `Trigger Dev` {
             startedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             finishedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             delayedUntil: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            ttl: String? = nil,
+            ttl: `Trigger Dev`.TTL? = nil,
             expiredAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             tags: [String]? = nil,
             metadata: JSON? = nil,

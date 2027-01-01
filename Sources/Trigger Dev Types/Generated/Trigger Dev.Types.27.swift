@@ -1,13 +1,28 @@
 public import JSON
-public import JSON_Macros
 
 extension `Trigger Dev` {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct TriggerTaskResponse: Hashable, Sendable, JSON.Coded {
-        public var id: String?
+    public enum TTL: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case number(Double)
+        case other(JSON)
+    }
+}
 
-        public init(id: String? = nil) {
-            self.id = id
-        }
+extension `Trigger Dev`.TTL {
+    public static var coder: `Trigger Dev`.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isNumber { return .number(try Double.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .number(let value): try Double.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

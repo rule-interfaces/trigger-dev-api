@@ -125,7 +125,7 @@ extension TriggerDevContracts.API.V1.Tasks.Request.Trigger {
         public var concurrencyKey: String?
         @Named("idempotencyKey")
         public var idempotencyKey: String?
-        public var ttl: String?
+        public var ttl: `Trigger Dev`.TTL?
         public var delay: String?
         public var tags: `Trigger Dev`.RunTags?
         public var machine: TriggerDevContracts.API.V1.Tasks.Request.Trigger.Options.Machine?
@@ -134,7 +134,7 @@ extension TriggerDevContracts.API.V1.Tasks.Request.Trigger {
             queue: `Trigger Dev`.QueueOptions? = nil,
             concurrencyKey: String? = nil,
             idempotencyKey: String? = nil,
-            ttl: String? = nil,
+            ttl: `Trigger Dev`.TTL? = nil,
             delay: String? = nil,
             tags: `Trigger Dev`.RunTags? = nil,
             machine: TriggerDevContracts.API.V1.Tasks.Request.Trigger.Options.Machine? = nil

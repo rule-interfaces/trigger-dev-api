@@ -3,26 +3,33 @@ public import JSON_Macros
 
 extension `Trigger Dev` {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ListWaitpointTokensResult: Hashable, Sendable, JSON.Coded {
-        public var data: [`Trigger Dev`.WaitpointTokenObject]
-        public var pagination: `Trigger Dev`.ListWaitpointTokensResult.Pagination
+    public struct CompleteWaitpointTokenResponse: Hashable, Sendable, JSON.Coded {
+        public let success: `Trigger Dev`.CompleteWaitpointTokenResponse.Success
 
-        public init(data: [`Trigger Dev`.WaitpointTokenObject], pagination: `Trigger Dev`.ListWaitpointTokensResult.Pagination) {
-            self.data = data
-            self.pagination = pagination
+        public init() {
+            self.success = .`true`
+        }
+
+        private init(success: `Trigger Dev`.CompleteWaitpointTokenResponse.Success) {
+            self.success = success
         }
     }
 }
 
-extension `Trigger Dev`.ListWaitpointTokensResult {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Pagination: Hashable, Sendable, JSON.Coded {
-        public var next: String?
-        public var previous: String?
+extension `Trigger Dev`.CompleteWaitpointTokenResponse.Success {
+    public static var coder: `Trigger Dev`.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                guard json == .bool(true) else { throw .typeMismatch(expected: "true", got: "another value") }
+                return .`true`
+            },
+            write: { (_: Self) throws(JSON.Error) in .bool(true) }
+        )
+    }
+}
 
-        public init(next: String? = nil, previous: String? = nil) {
-            self.next = next
-            self.previous = previous
-        }
+extension `Trigger Dev`.CompleteWaitpointTokenResponse {
+    public enum Success: Hashable, Sendable, JSON.Coded {
+        case `true`
     }
 }

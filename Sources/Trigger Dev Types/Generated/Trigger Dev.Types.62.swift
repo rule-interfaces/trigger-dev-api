@@ -7,49 +7,61 @@ public import JSON_Macros
 
 extension `Trigger Dev` {
     @Coded(keys: .snake)
-    public struct WebhookDeliveryListItem: Hashable, Sendable, JSON.Coded {
+    public struct WebhookEndpointObject: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var status: `Trigger Dev`.WebhookDeliveryListItem.Status
-        @Named("externalDeliveryId")
-        public var externalDeliveryId: String
-        @Named("isTest")
-        public var isTest: Bool
+        @Named("declaredId")
+        public var declaredId: String
+        public var source: String
+        public var status: `Trigger Dev`.WebhookEndpointObject.Status
+        @Named("secretProvisioning")
+        public var secretProvisioning: `Trigger Dev`.WebhookEndpointObject.SecretProvisioning
+        @Named("secretSet")
+        public var secretSet: Bool
+        public var url: String
         @Named("createdAt")
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var endpoint: `Trigger Dev`.WebhookDeliveryListItem.Endpoint?
-        @Named("processedAt")
-        public var processedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("updatedAt")
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        @Named("tenantId")
+        public var tenantId: String?
+        @Named("externalRef")
+        public var externalRef: String?
 
         public init(
             id: String,
-            status: `Trigger Dev`.WebhookDeliveryListItem.Status,
-            externalDeliveryId: String,
-            isTest: Bool,
+            declaredId: String,
+            source: String,
+            status: `Trigger Dev`.WebhookEndpointObject.Status,
+            secretProvisioning: `Trigger Dev`.WebhookEndpointObject.SecretProvisioning,
+            secretSet: Bool,
+            url: String,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            endpoint: `Trigger Dev`.WebhookDeliveryListItem.Endpoint? = nil,
-            processedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            tenantId: String? = nil,
+            externalRef: String? = nil
         ) {
             self.id = id
+            self.declaredId = declaredId
+            self.source = source
             self.status = status
-            self.externalDeliveryId = externalDeliveryId
-            self.isTest = isTest
+            self.secretProvisioning = secretProvisioning
+            self.secretSet = secretSet
+            self.url = url
             self.createdAt = createdAt
-            self.endpoint = endpoint
-            self.processedAt = processedAt
+            self.updatedAt = updatedAt
+            self.tenantId = tenantId
+            self.externalRef = externalRef
         }
     }
 }
 
-extension `Trigger Dev`.WebhookDeliveryListItem.Status {
+extension `Trigger Dev`.WebhookEndpointObject.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "pending": .pending
-            case "processing": .processing
-            case "succeeded": .succeeded
-            case "failed": .failed
-            case "filtered": .filtered
-            case "unmatched": .unmatched
+            case "active": .active
+            case "inactive": .inactive
+            case "deleting": .deleting
             default: .other(rawValue)
             }
     }
@@ -58,39 +70,51 @@ extension `Trigger Dev`.WebhookDeliveryListItem.Status {
 
     public var description: String {
         switch self {
-        case .pending: "pending"
-        case .processing: "processing"
-        case .succeeded: "succeeded"
-        case .failed: "failed"
-        case .filtered: "filtered"
-        case .unmatched: "unmatched"
+        case .active: "active"
+        case .inactive: "inactive"
+        case .deleting: "deleting"
         case .other(let value): value
         }
     }
 }
 
-extension `Trigger Dev`.WebhookDeliveryListItem {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Endpoint: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        @Named("declaredId")
-        public var declaredId: String
+extension `Trigger Dev`.WebhookEndpointObject.SecretProvisioning {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "provider": .provider
+            case "integrator": .integrator
+            case "either": .either
+            default: .other(rawValue)
+            }
+    }
 
-        public init(id: String, declaredId: String) {
-            self.id = id
-            self.declaredId = declaredId
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .provider: "provider"
+        case .integrator: "integrator"
+        case .either: "either"
+        case .other(let value): value
         }
     }
 }
 
-extension `Trigger Dev`.WebhookDeliveryListItem {
+extension `Trigger Dev`.WebhookEndpointObject {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case pending
-        case processing
-        case succeeded
-        case failed
-        case filtered
-        case unmatched
+        case active
+        case inactive
+        case deleting
+        case other(String)
+    }
+}
+
+extension `Trigger Dev`.WebhookEndpointObject {
+    public enum SecretProvisioning: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case provider
+        case integrator
+        case either
         case other(String)
     }
 }

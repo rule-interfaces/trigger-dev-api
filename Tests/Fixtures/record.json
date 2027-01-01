@@ -576,6 +576,10 @@
       "TRACE": "trace",
       "WARN": "warn"
     },
+    "`Trigger Dev`.TTL": {
+      "number": "number",
+      "string": "text"
+    },
     "`Trigger Dev`.TriggerTaskRequestBody.Options.Machine": {
       "large-1x": "large1X",
       "large-2x": "large2X",
@@ -1032,6 +1036,7 @@
     "SkewProtectionThresholdState": "SkewProtectionThresholdState",
     "SpanDetailedSummary": "SpanDetailedSummary",
     "SucceedResponse": "SucceedResponse",
+    "TTL": "TTL",
     "TriggerTaskRequestBody": "TriggerTaskRequestBody",
     "TriggerTaskResponse": "TriggerTaskResponse",
     "WaitpointTokenObject": "WaitpointTokenObject",

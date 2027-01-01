@@ -4,16 +4,15 @@ public import JSON_Macros
 
 extension `Trigger Dev` {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ScheduleEnvironment: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var type: String?
-        @Named("userName")
-        public var userName: String?
+    public struct ReplayWebhookDeliveryResponse: Hashable, Sendable, JSON.Coded {
+        @Named("deliveryId")
+        public var deliveryId: String
+        @Named("replayedFrom")
+        public var replayedFrom: String
 
-        public init(id: String? = nil, type: String? = nil, userName: String? = nil) {
-            self.id = id
-            self.type = type
-            self.userName = userName
+        public init(deliveryId: String, replayedFrom: String) {
+            self.deliveryId = deliveryId
+            self.replayedFrom = replayedFrom
         }
     }
 }

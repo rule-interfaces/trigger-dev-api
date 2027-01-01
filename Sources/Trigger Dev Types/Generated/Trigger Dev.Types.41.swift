@@ -7,7 +7,7 @@ public import JSON_Macros
 
 extension `Trigger Dev` {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SessionObject: Hashable, Sendable, JSON.Coded {
+    public struct CreatedSessionResponseBody: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var type: String
         @Named("taskIdentifier")
@@ -17,6 +17,12 @@ extension `Trigger Dev` {
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         @Named("updatedAt")
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        @Named("runId")
+        public var runId: String
+        @Named("publicAccessToken")
+        public var publicAccessToken: String
+        @Named("isCached")
+        public var isCached: Bool
         @Named("externalId")
         public var externalId: String?
         @Named("triggerConfig")
@@ -38,6 +44,9 @@ extension `Trigger Dev` {
             tags: [String],
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            runId: String,
+            publicAccessToken: String,
+            isCached: Bool,
             externalId: String? = nil,
             triggerConfig: `Trigger Dev`.SessionTriggerConfig? = nil,
             currentRunId: String? = nil,
@@ -52,6 +61,9 @@ extension `Trigger Dev` {
             self.tags = tags
             self.createdAt = createdAt
             self.updatedAt = updatedAt
+            self.runId = runId
+            self.publicAccessToken = publicAccessToken
+            self.isCached = isCached
             self.externalId = externalId
             self.triggerConfig = triggerConfig
             self.currentRunId = currentRunId

@@ -71,7 +71,7 @@ extension `Trigger Dev`.BatchTriggerTaskRequestBodyItem {
         public var concurrencyKey: String?
         @Named("idempotencyKey")
         public var idempotencyKey: String?
-        public var ttl: String?
+        public var ttl: `Trigger Dev`.TTL?
         public var delay: String?
         public var tags: `Trigger Dev`.RunTags?
         public var machine: `Trigger Dev`.BatchTriggerTaskRequestBodyItem.Options.Machine?
@@ -80,7 +80,7 @@ extension `Trigger Dev`.BatchTriggerTaskRequestBodyItem {
             queue: `Trigger Dev`.QueueOptions? = nil,
             concurrencyKey: String? = nil,
             idempotencyKey: String? = nil,
-            ttl: String? = nil,
+            ttl: `Trigger Dev`.TTL? = nil,
             delay: String? = nil,
             tags: `Trigger Dev`.RunTags? = nil,
             machine: `Trigger Dev`.BatchTriggerTaskRequestBodyItem.Options.Machine? = nil
