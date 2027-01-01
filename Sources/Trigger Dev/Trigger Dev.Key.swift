@@ -1,7 +1,7 @@
 public import Trigger_Dev_Types
 
 extension `Trigger Dev` {
-    @frozen public struct Key: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Key: RawRepresentable, Hashable {
         public let rawValue: String
 
         public init(rawValue: String) {
