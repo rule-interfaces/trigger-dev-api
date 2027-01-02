@@ -13,6 +13,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Trigger Dev HTTP Client", package: "trigger-dev-api")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 - `.product(name: "Trigger Dev Test Support", package: "trigger-dev-api")`
 
+## Start
+
+`swift run --traits Generator "Trigger Dev Generator" generate` writes the code again, and `coverage` in the place of `generate` lists what is missing.
+
 ## Products
 
 - `Trigger Dev` (library)
@@ -240,5 +244,3 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ## Notice
 
 `Tests/Fixtures/openapi.yaml` is Trigger.dev's own description of its API, copied unchanged from [triggerdotdev/trigger.dev](https://github.com/triggerdotdev/trigger.dev/blob/main/docs/v3-openapi.yaml). It keeps its own licence, the Apache License 2.0 in `Tests/Fixtures/LICENSE`; the licences of this package cover only what we add. This package is independent of Trigger.dev, which neither makes nor endorses it.
-
-`swift run --traits Generator "Trigger Dev Generator" generate` writes the code again, and `coverage` in the place of `generate` lists what is missing.
